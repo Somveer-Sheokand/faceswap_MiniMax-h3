@@ -1,0 +1,1292 @@
+{
+  "id": "565e6a10-b83c-4bad-8156-c3f5e6c6619d",
+  "revision": 0,
+  "last_node_id": 155,
+  "last_link_id": 282,
+  "nodes": [
+    {
+      "id": 113,
+      "type": "VAELoader",
+      "pos": [
+        -1550,
+        190
+      ],
+      "size": [
+        480,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            226
+          ]
+        }
+      ],
+      "title": "AUDIO VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 111,
+      "type": "UNETLoader",
+      "pos": [
+        -1910,
+        290
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            192
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 115,
+      "type": "CLIPLoader",
+      "pos": [
+        -1550,
+        290
+      ],
+      "size": [
+        480,
+        110
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            267
+          ]
+        }
+      ],
+      "title": "QWEN 3VL 32B",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 123,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        -1910,
+        410
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 192
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            190
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ModelAttentionBackend",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 114,
+      "type": "VAELoader",
+      "pos": [
+        -1550,
+        90
+      ],
+      "size": [
+        480,
+        60
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            198
+          ]
+        }
+      ],
+      "title": "VIDEO VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 81,
+      "type": "CRT_MiniMaxH3USConfig",
+      "pos": [
+        -150,
+        190
+      ],
+      "size": [
+        268.06640625,
+        356
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "First Frame (I2V)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "Last Frame (I2V)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "Ref Image 1 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 193
+        },
+        {
+          "name": "Ref Image 2 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 281
+        },
+        {
+          "name": "Ref Image 3 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 282
+        },
+        {
+          "name": "Ref Image 4 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "Ref Video 1 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 124
+        },
+        {
+          "name": "Ref Video 2 (REF2VA)",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "Ref Video Audio 1 (REF2VA)",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 189
+        },
+        {
+          "name": "Ref Audio 1 (REF2VA)",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "Frames (override)",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "MegaPixels (override)",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "config_pipe",
+          "type": "MINIMAXH3_US_CONFIG_PIPE",
+          "links": [
+            266
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "crt-nodes",
+        "ver": "2113a9a7583edce08f04ef95d0c5932ec2c2fe01",
+        "Node name for S&R": "CRT_MiniMaxH3USConfig",
+        "aux_id": "plugcrypt/CRT-Nodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Faceswap",
+        0,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "prompt": "Faceswap",
+        "seed": 0,
+        "control_after_generate": "fixed"
+      },
+      "color": "#111111",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 90,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        -570.5416308616757,
+        62.35677667952296
+      ],
+      "size": [
+        255.8291015625,
+        559.8291015625
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            124
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            189
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "115de7a9d9e34410cffb9ecfd268e993b11a50fb",
+        "Node name for S&R": "VHS_LoadVideo",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "video": true,
+            "force_rate": true,
+            "custom_width": true,
+            "custom_height": true,
+            "frame_load_cap": true,
+            "skip_first_frames": true,
+            "select_every_nth": true,
+            "format": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": {
+        "video": "2026-09-15 22-15-37.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 192,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "None",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "force_rate": 24,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 192,
+            "skip_first_frames": 0,
+            "select_every_nth": 1,
+            "filename": "2026-09-15 22-15-37.mp4",
+            "type": "input",
+            "format": "video/mp4"
+          }
+        }
+      },
+      "widgets_values_named": {
+        "video": "2026-09-15 22-15-37.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 192,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "None",
+        "choose video to upload": null,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "force_rate": 24,
+            "custom_width": 0,
+            "custom_height": 0,
+            "frame_load_cap": 192,
+            "skip_first_frames": 0,
+            "select_every_nth": 1,
+            "filename": "2026-09-15 22-15-37.mp4",
+            "type": "input",
+            "format": "video/mp4"
+          }
+        }
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 149,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        690,
+        -130
+      ],
+      "size": [
+        662.4050782153981,
+        990.4050782153981
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 277
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 278
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+        "Node name for S&R": "VHS_VideoCombine",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SS_FaceSwap_MiniMax REF2V",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 8,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "SecretSauce_MiniMax REF2V_00123-audio.mp4",
+            "subfolder": "",
+            "type": "output",
+            "format": "video/h264-mp4",
+            "frame_rate": 24,
+            "workflow": "SecretSauce_MiniMax REF2V_00123.png",
+            "fullpath": "C:\\ComfyUI_windows_portable\\ComfyUI\\output\\SecretSauce_MiniMax REF2V_00123-audio.mp4"
+          }
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SS_FaceSwap_MiniMax REF2V",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 8,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "SecretSauce_MiniMax REF2V_00123-audio.mp4",
+            "subfolder": "",
+            "type": "output",
+            "format": "video/h264-mp4",
+            "frame_rate": 24,
+            "workflow": "SecretSauce_MiniMax REF2V_00123.png",
+            "fullpath": "C:\\ComfyUI_windows_portable\\ComfyUI\\output\\SecretSauce_MiniMax REF2V_00123-audio.mp4"
+          }
+        }
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 135,
+      "type": "CRT_MiniMaxH3UnifiedSampler",
+      "pos": [
+        180,
+        170
+      ],
+      "size": [
+        450,
+        42
+      ],
+      "flags": {
+        "clip_area": false
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "models_pipe",
+          "type": "MINIMAXH3_US_MODELS_PIPE",
+          "link": 201
+        },
+        {
+          "name": "config_pipe",
+          "type": "MINIMAXH3_US_CONFIG_PIPE",
+          "link": 266
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            277
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            278
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "crt-nodes",
+        "ver": "95de8cd9181bae5aa966f2c3c8ae28d38b7f263e",
+        "Node name for S&R": "CRT_MiniMaxH3UnifiedSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "h3us_widgets": {
+          "workflow_mode": "R2V",
+          "steps": 20,
+          "steps_turbo": 8,
+          "turbo": true,
+          "enable_sol_attn": false,
+          "enable_chunk_ff": false,
+          "enable_spectrum": false,
+          "live_preview": true,
+          "vae_decode_tiled": true,
+          "unload_before_decode": true,
+          "low_vram": true,
+          "megapixels_target": 0.5,
+          "aspect_ratio": "Ref Video 1",
+          "fl_aspect_mode": "Preserve First",
+          "length_frames": 192,
+          "audio_frames_override": false,
+          "video_frames_override": true,
+          "generated_audio_gain_db": 0,
+          "enable_derope": false,
+          "derope_preset": "Balanced (recommended)",
+          "derope_inject": 0.7,
+          "derope_audio": "keep pass-1 audio (safe default)",
+          "derope_mode": "adaptive (jerk oracle)",
+          "derope_profile": "value |d3| (default)",
+          "derope_abstain": 1.5,
+          "derope_protect_tail": 0,
+          "enable_derope_adapter": false,
+          "enable_negpip": true,
+          "shift_video": 12,
+          "shift_audio": 3,
+          "h3us_live_preview": ""
+        },
+        "h3us_mode": "R2V",
+        "h3us_view": "R2V",
+        "h3us_sections": {
+          "INFERENCE": true
+        }
+      },
+      "widgets_values": [
+        "R2V",
+        20,
+        8,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        0.5,
+        "Ref Video 1",
+        "Preserve First",
+        192,
+        false,
+        true,
+        0,
+        false,
+        "Balanced (recommended)",
+        0.7,
+        "keep pass-1 audio (safe default)",
+        "adaptive (jerk oracle)",
+        "value |d3| (default)",
+        1.5,
+        0,
+        false,
+        true,
+        12,
+        3,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "workflow_mode": "R2V",
+        "steps": 20,
+        "steps_turbo": 8,
+        "turbo": true,
+        "enable_sol_attn": false,
+        "enable_chunk_ff": false,
+        "enable_spectrum": false,
+        "live_preview": true,
+        "vae_decode_tiled": true,
+        "unload_before_decode": true,
+        "low_vram": true,
+        "megapixels_target": 0.5,
+        "aspect_ratio": "Ref Video 1",
+        "fl_aspect_mode": "Preserve First",
+        "length_frames": 192,
+        "audio_frames_override": false,
+        "video_frames_override": true,
+        "generated_audio_gain_db": 0,
+        "enable_derope": false,
+        "derope_preset": "Balanced (recommended)",
+        "derope_inject": 0.7,
+        "derope_audio": "keep pass-1 audio (safe default)",
+        "derope_mode": "adaptive (jerk oracle)",
+        "derope_profile": "value |d3| (default)",
+        "derope_abstain": 1.5,
+        "derope_protect_tail": 0,
+        "enable_derope_adapter": false,
+        "enable_negpip": true,
+        "shift_video": 12,
+        "shift_audio": 3,
+        "h3us_live_preview": "",
+        "h3us_ui": ""
+      },
+      "color": "transparent",
+      "bgcolor": "transparent"
+    },
+    {
+      "id": 116,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -1910,
+        510
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 190
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            219
+          ]
+        }
+      ],
+      "title": "REF2VA Turbo LoRA",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        "strength_model": 1
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 143,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -1610,
+        510
+      ],
+      "size": [
+        570,
+        90
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 219
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            216
+          ]
+        }
+      ],
+      "title": "REF2VA FaceSwap LoRA",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "MiniMaxH3\\SS_FaceSwap\\SS_FaceSwap_MiniMax_H3_REF2VA.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "MiniMaxH3\\SS_FaceSwap\\SS_FaceSwap_MiniMax_H3_REF2VA.safetensors",
+        "strength_model": 1
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 132,
+      "type": "CRT_MiniMaxH3USModelsPipe",
+      "pos": [
+        -940,
+        170
+      ],
+      "size": [
+        269.99765625,
+        146
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 198
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 226
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 267
+        },
+        {
+          "name": "fl2va_model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "fl2va_turbo_model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "ref2va_model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "ref2va_turbo_model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 216
+        }
+      ],
+      "outputs": [
+        {
+          "name": "models_pipe",
+          "type": "MINIMAXH3_US_MODELS_PIPE",
+          "links": [
+            201
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "crt-nodes",
+        "ver": "2113a9a7583edce08f04ef95d0c5932ec2c2fe01",
+        "Node name for S&R": "CRT_MiniMaxH3USModelsPipe",
+        "aux_id": "plugcrypt/CRT-Nodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "color": "#111111",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 155,
+      "type": "FancyNoteNode",
+      "pos": [
+        -1785.2642012780527,
+        1008.2225577440113
+      ],
+      "size": [
+        657.3537223509566,
+        156.61196772189044
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ui_font_size": 48,
+        "ui_text_color": "#7300ff",
+        "ui_glow_color": "#7300ff",
+        "ui_accent_color": "#7300ff",
+        "ui_glow_color_intensified": "#9b28ff",
+        "text": "Works with single or multiple Refs Images"
+      },
+      "widgets_values": [
+        "Works with single or multiple Refs Images"
+      ],
+      "widgets_values_named": {
+        "text": "Works with single or multiple Refs Images",
+        "fancyNote": ""
+      },
+      "color": "#111111",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 124,
+      "type": "LoadImage",
+      "pos": [
+        -1063.430033557989,
+        851.7644478667287
+      ],
+      "size": [
+        297.4512236460406,
+        446.686431816253
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            193
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 150,
+      "type": "LoadImage",
+      "pos": [
+        -750,
+        850
+      ],
+      "size": [
+        297.4512236460406,
+        446.686431816253
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            281
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    },
+    {
+      "id": 151,
+      "type": "LoadImage",
+      "pos": [
+        -430,
+        850
+      ],
+      "size": [
+        297.4512236460406,
+        446.686431816253
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            282
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      },
+      "color": "#000000",
+      "bgcolor": "#000000"
+    }
+  ],
+  "links": [
+    [
+      124,
+      90,
+      0,
+      81,
+      6,
+      "IMAGE"
+    ],
+    [
+      189,
+      90,
+      2,
+      81,
+      8,
+      "AUDIO"
+    ],
+    [
+      190,
+      123,
+      0,
+      116,
+      0,
+      "MODEL"
+    ],
+    [
+      192,
+      111,
+      0,
+      123,
+      0,
+      "MODEL"
+    ],
+    [
+      193,
+      124,
+      0,
+      81,
+      2,
+      "IMAGE"
+    ],
+    [
+      198,
+      114,
+      0,
+      132,
+      0,
+      "VAE"
+    ],
+    [
+      201,
+      132,
+      0,
+      135,
+      0,
+      "MINIMAXH3_US_MODELS_PIPE"
+    ],
+    [
+      216,
+      143,
+      0,
+      132,
+      6,
+      "MODEL"
+    ],
+    [
+      219,
+      116,
+      0,
+      143,
+      0,
+      "MODEL"
+    ],
+    [
+      226,
+      113,
+      0,
+      132,
+      1,
+      "VAE"
+    ],
+    [
+      266,
+      81,
+      0,
+      135,
+      1,
+      "MINIMAXH3_US_CONFIG_PIPE"
+    ],
+    [
+      267,
+      115,
+      0,
+      132,
+      2,
+      "CLIP"
+    ],
+    [
+      277,
+      135,
+      0,
+      149,
+      0,
+      "IMAGE"
+    ],
+    [
+      278,
+      135,
+      1,
+      149,
+      1,
+      "AUDIO"
+    ],
+    [
+      281,
+      150,
+      0,
+      81,
+      3,
+      "IMAGE"
+    ],
+    [
+      282,
+      151,
+      0,
+      81,
+      4,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 16,
+      "title": "Group",
+      "bounding": [
+        -1560,
+        20,
+        500,
+        390
+      ],
+      "color": "#a0b800",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6303940863128573,
+      "offset": [
+        2094.9799741311253,
+        387.43217875546236
+      ]
+    },
+    "frontendVersion": "1.51.10",
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

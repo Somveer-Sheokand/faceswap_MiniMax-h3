@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.claude/
+faceswap_out.mp4
+*_out.mp4
+Workflow_Native_FaceSwap.zip
